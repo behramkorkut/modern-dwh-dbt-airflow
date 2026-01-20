@@ -1,0 +1,86 @@
+version: 2
+
+models:
+  - name: dim_customers
+    description: "Dimension Clients enrichie avec métriques lifetime et segmentation"
+    columns:
+      - name: customer_id
+        description: "Identifiant unique du client (PK)"
+        tests:
+          - unique
+          - not_null
+      - name: full_name
+        description: "Nom complet du client"
+      - name: email
+        description: "Email du client"
+        tests:
+          - not_null
+      - name: customer_segment
+        description: "Segment du client (Premium, Standard, Budget)"
+        tests:
+          - accepted_values:
+              values: ['Premium', 'Standard', 'Budget']
+      - name: lifetime_revenue
+        description: "Chiffre d'affaires total généré par le client"
+        tests:
+          - not_null
+      - name: customer_status
+        description: "Statut du client (Active, At Risk, Churned, Never Purchased)"
+        tests:
+          - accepted_values:
+              values: ['Active', 'At Risk', 'Churned', 'Never Purchased']
+
+  - name: dim_products
+    description: "Dimension Produits avec performances de vente"
+    columns:
+      - name: product_id
+        description: "Identifiant unique du produit (PK)"
+        tests:
+          - unique
+          - not_null
+      - name: product_name
+        description: "Nom du produit"
+      - name: category
+        description: "Catégorie principale du produit"
+        tests:
+          - not_null
+      - name: unit_price
+        description: "Prix unitaire de vente"
+        tests:
+          - not_null
+      - name: margin_percent
+        description: "Marge bénéficiaire en pourcentage"
+
+  - name: dim_stores
+    description: "Dimension Magasins avec KPIs de performance"
+    columns:
+      - name: store_id
+        description: "Identifiant unique du magasin (PK)"
+        tests:
+          - unique
+          - not_null
+      - name: store_name
+        description: "Nom du magasin"
+      - name: country
+        description: "Pays du magasin"
+        tests:
+          - not_null
+      - name: total_revenue
+        description: "Chiffre d'affaires total du magasin"
+
+  - name: dim_dates
+    description: "Dimension Calendrier avec attributs temporels complets"
+    columns:
+      - name: date_id
+        description: "Date au format DATE (PK)"
+        tests:
+          - unique
+          - not_null
+      - name: year
+        description: "Année (YYYY)"
+      - name: quarter
+        description: "Trimestre (1-4)"
+      - name: month
+        description: "Mois (1-12)"
+      - name: is_weekend
+        description: "Indicateur weekend (TRUE/FALSE)"

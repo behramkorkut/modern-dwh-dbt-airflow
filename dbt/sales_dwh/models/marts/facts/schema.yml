@@ -1,0 +1,70 @@
+version: 2
+
+models:
+  - name: fact_sales
+    description: "Table de fait centrale contenant toutes les transactions de vente avec métriques calculées"
+    columns:
+      - name: sales_id
+        description: "Identifiant unique de la vente (PK)"
+        tests:
+          - unique
+          - not_null
+      
+      # Foreign Keys
+      - name: customer_id
+        description: "Clé étrangère vers dim_customers"
+        tests:
+          - not_null
+          - relationships:
+              to: ref('dim_customers')
+              field: customer_id
+      
+      - name: product_id
+        description: "Clé étrangère vers dim_products"
+        tests:
+          - not_null
+          - relationships:
+              to: ref('dim_products')
+              field: product_id
+      
+      - name: store_id
+        description: "Clé étrangère vers dim_stores"
+        tests:
+          - not_null
+          - relationships:
+              to: ref('dim_stores')
+              field: store_id
+      
+      - name: date_id
+        description: "Clé étrangère vers dim_dates"
+        tests:
+          - not_null
+          - relationships:
+              to: ref('dim_dates')
+              field: date_id
+      
+      # Measures
+      - name: quantity
+        description: "Quantité vendue"
+        tests:
+          - not_null
+          
+      
+      - name: total_amount
+        description: "Montant total de la vente (après discount + shipping)"
+        tests:
+          - not_null
+      
+      - name: profit
+        description: "Profit réalisé (revenue - cost)"
+        tests:
+          - not_null
+      
+      - name: profit_margin_percent
+        description: "Marge bénéficiaire en pourcentage"
+      
+      - name: order_status
+        description: "Statut de la commande"
+        tests:
+          - accepted_values:
+              values: ['Completed', 'Returned', 'Cancelled']

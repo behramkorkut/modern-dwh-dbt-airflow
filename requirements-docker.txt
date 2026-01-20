@@ -1,0 +1,23 @@
+# ============================================
+# PROJET 3 : dbt + Airflow + Data Warehouse
+# Requirements pour l'image Docker custom
+# ============================================
+
+# dbt
+dbt-core==1.7.4
+dbt-postgres==1.7.4
+
+# Data Processing
+pandas==2.1.4
+numpy==1.26.3
+
+# Data Generation
+Faker==22.0.0
+
+# Utilities
+python-dotenv==1.0.0
+requests==2.31.0
+
+# SQLAlchemy compatible avec Airflow 2.8.1
+SQLAlchemy==1.4.51
+psycopg2-binary==2.9.9

@@ -1,0 +1,83 @@
+
+
+version: 2
+
+sources:
+  - name: raw
+    database: dwh_analytics
+    schema: raw
+    tables:
+      - name: raw_customers
+        description: "Données brutes des clients"
+        columns:
+          - name: customer_id
+            description: "Identifiant unique du client"
+            tests:
+              - unique
+              - not_null
+      
+      - name: raw_products
+        description: "Données brutes des produits"
+        columns:
+          - name: product_id
+            description: "Identifiant unique du produit"
+            tests:
+              - unique
+              - not_null
+      
+      - name: raw_stores
+        description: "Données brutes des magasins"
+        columns:
+          - name: store_id
+            description: "Identifiant unique du magasin"
+            tests:
+              - unique
+              - not_null
+      
+      - name: raw_orders
+        description: "Données brutes des commandes"
+        columns:
+          - name: order_id
+            description: "Identifiant unique de la commande"
+            tests:
+              - unique
+              - not_null
+
+models:
+  - name: stg_customers
+    description: "Clients nettoyés et typés"
+    columns:
+      - name: customer_id
+        tests:
+          - unique
+          - not_null
+      - name: email
+        tests:
+          - not_null
+  
+  - name: stg_products
+    description: "Produits nettoyés et typés"
+    columns:
+      - name: product_id
+        tests:
+          - unique
+          - not_null
+  
+  - name: stg_stores
+    description: "Magasins nettoyés et typés"
+    columns:
+      - name: store_id
+        tests:
+          - unique
+          - not_null
+  
+  - name: stg_orders
+    description: "Commandes nettoyées et typées"
+    columns:
+      - name: order_id
+        tests:
+          - unique
+          - not_null
+      - name: total_amount
+        tests:
+          - not_null

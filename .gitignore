@@ -1,0 +1,89 @@
+# ==========================================
+# Modern DWH dbt Airflow - Git Ignore
+# ==========================================
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+env/
+ENV/
+*.egg-info/
+
+# ============================================
+# Jupyter Notebook
+# ============================================
+.ipynb_checkpoints
+*.ipynb
+
+# Airflow
+airflow/logs/*
+!airflow/logs/.gitkeep
+airflow/*.pid
+airflow/*.db
+airflow/*.cfg
+airflow/webserver_config.py
+standalone_admin_password.txt
+
+# dbt
+dbt_project/target/
+dbt_project/dbt_packages/
+dbt_project/logs/
+dbt_project/.user.yml
+
+# Data
+data/raw/*
+data/processed/*
+!data/raw/.gitkeep
+!data/processed/.gitkeep
+data/
+*.csv
+*.xlsx
+*.json
+*.parquet
+
+# ============================================
+# Docker
+# ============================================
+*.log
+
+
+# Environment
+.env
+.env.local
+
+# IDE
+.vscode/
+.idea/
+*.iml
+.DS_Store
+*~
+
+# ============================================
+# OS
+# ============================================
+.DS_Store
+Thumbs.db
+
+# Jupyter
+.ipynb_checkpoints
+
+# Testing
+.pytest_cache/
+.coverage
+
+# Misc
+*.log
+*.bak
+*.tmp
+
+# ============================================
+# Keep directory structure
+# ============================================
+!data/.gitkeep
+!logs/.gitkeep
+!docs/images/.gitkeep
+!docs/architecture/.gitkeep
